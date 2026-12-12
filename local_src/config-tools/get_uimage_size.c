@@ -58,9 +58,14 @@ void Usage(void)
 	);
 }
 
-int GetUimageSize(const char *filename, int *imgSize)
+int GetUimageSize(const char *filename, uint32_t *imgSize)
 {
   int ret = EXIT_SUCCESS;
+
+  if (NULL == filename || NULL == imgSize)
+  {
+    return EXIT_FAILURE;
+  }
   
   image_header_t imgHdr;
   size_t hdrSize = sizeof(imgHdr);
@@ -109,7 +114,7 @@ int GetUimageSize(const char *filename, int *imgSize)
 
 int main(int argc, char **argv)
 {
-  unsigned int imgSize = -1;
+  uint32_t imgSize = 0;
   int ret;
 
   if(argc != 2)
